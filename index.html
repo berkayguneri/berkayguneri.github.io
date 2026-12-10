@@ -6,7 +6,7 @@
 <title>Berkay Guneri — Unity Game Developer</title>
 <meta name="description" content="Unity Game Developer building hybrid-casual mobile games and online co-op PC games. C#, Unity 6, URP, HDRP, Netcode for GameObjects, Steamworks, LiveOps (Firebase, AppLovin MAX, Adjust).">
 <meta property="og:title" content="Berkay Guneri — Unity Game Developer">
-<meta property="og:description" content="Hybrid-casual mobile games at BitRaiders Games, Who Pressed It?! (online co-op puzzle, Steam), The Dark Legacy (Steam) and Wordalist (Google Play).">
+<meta property="og:description" content="Hybrid-casual mobile games at BitRaiders Games (Link Shoot, Bubble Release, Sand Shatter Sort), Who Pressed It?! (online co-op puzzle, Steam), The Dark Legacy (Steam) and Wordalist (Google Play).">
 <meta property="og:image" content="https://berkayguneri.github.io/assets/who-pressed-it.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237c6af7'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%23fff'%3EBG%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
@@ -344,6 +344,11 @@
   .status { color: var(--accent2); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
   .project-thumb { width: calc(100% + 64px); margin: -32px -32px 24px; aspect-ratio: 460 / 215; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
 
+  .app-head { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+  .app-icon { width: 64px; height: 64px; border-radius: 14px; flex-shrink: 0; border: 1px solid var(--border); }
+  .app-head h3 { margin-bottom: 0; }
+  .app-head .project-badge { margin-bottom: 6px; }
+
   /* EXPERIENCE */
   .exp-list { display: flex; flex-direction: column; gap: 1px; }
 
@@ -490,7 +495,7 @@
       <span>Guneri</span>
     </h1>
     <p class="hero-desc">
-      Building hybrid-casual mobile games at BitRaiders Games and leading development of <strong style="color:var(--text)">Who Pressed It?!</strong>, an online co-op puzzle game coming to Steam in January 2027. Shipped on Steam and Google Play. C# · Unity 6 · Netcode · Samsun, Turkey
+      Building hybrid-casual mobile games at BitRaiders Games and leading development of <strong style="color:var(--text)">Who Pressed It?!</strong>, an online co-op puzzle game coming to Steam in January 2027. Shipped on Steam and Google Play. C# · Unity 6 · Netcode
     </p>
     <div class="hero-links">
       <a href="mailto:berkayyguneri@hotmail.com" class="btn btn-primary">✉ Contact Me</a>
@@ -573,6 +578,54 @@
   </div>
   <div class="projects-grid reveal">
     <div class="project-card">
+      <div class="app-head">
+        <img class="app-icon" src="assets/LinkShoot.png" alt="Link Shoot icon" loading="lazy">
+        <div>
+          <div class="project-badge">Android · Google Play</div>
+          <h3>Link Shoot</h3>
+        </div>
+      </div>
+      <p class="project-desc">Link matching colors to launch rockets and break apart colorful 3D puzzles. Released by BitRaiders Games — I was the developer; gameplay, level systems and SDK integration.</p>
+      <div class="project-tags">
+        <span class="tag">Unity URP</span>
+        <span class="tag">Puzzle</span>
+        <span class="tag">Hybrid-Casual</span>
+      </div>
+      <a href="https://play.google.com/store/apps/details?id=com.BitRaiders.LinkShoot" target="_blank" rel="noopener" class="project-link">View on Play Store →</a>
+    </div>
+    <div class="project-card">
+      <div class="app-head">
+        <img class="app-icon" src="assets/BubbleRelease.png" alt="Bubble Release icon" loading="lazy">
+        <div>
+          <div class="project-badge">Android · Google Play</div>
+          <h3>Bubble Release</h3>
+        </div>
+      </div>
+      <p class="project-desc">Cut ropes, match colorful fish and solve underwater puzzles. Released by BitRaiders Games — I was the developer; gameplay, level systems and SDK integration.</p>
+      <div class="project-tags">
+        <span class="tag">Unity URP</span>
+        <span class="tag">Puzzle</span>
+        <span class="tag">Hybrid-Casual</span>
+      </div>
+      <a href="https://play.google.com/store/apps/details?id=com.BitRaiders.BubbleRelease" target="_blank" rel="noopener" class="project-link">View on Play Store →</a>
+    </div>
+    <div class="project-card">
+      <div class="app-head">
+        <img class="app-icon" src="assets/SandShatterSort.png" alt="Sand Shatter Sort icon" loading="lazy">
+        <div>
+          <div class="project-badge">Android · Google Play</div>
+          <h3>Sand Shatter Sort</h3>
+        </div>
+      </div>
+      <p class="project-desc">Match colors, collect flowing sand and clear colorful sand puzzles. Released by BitRaiders Games — I was the developer; gameplay, level systems and SDK integration.</p>
+      <div class="project-tags">
+        <span class="tag">Unity URP</span>
+        <span class="tag">Sort Puzzle</span>
+        <span class="tag">Hybrid-Casual</span>
+      </div>
+      <a href="https://play.google.com/store/apps/details?id=com.BitRaiders.SandShatterSort" target="_blank" rel="noopener" class="project-link">View on Play Store →</a>
+    </div>
+    <div class="project-card">
       <div class="project-badge">Mobile · In Soft Launch</div>
       <h3>Brilliant Loop · Bottle Shuffle · EggSort</h3>
       <p class="project-desc">Three hybrid-casual mobile puzzle games developed at BitRaiders Games for an external publisher, currently in testing and soft launch. Data-driven level systems, full LiveOps stack and low-end Android optimization.</p>
@@ -642,7 +695,7 @@
       <div>
         <div class="exp-role">Unity Game Developer</div>
         <div class="exp-company">BitRaiders Games</div>
-        <div class="exp-desc">Developing hybrid-casual mobile puzzle titles for an external publisher, currently in testing and soft launch. Core gameplay loops, level progression and fail/retry flows with data-driven level configs; LiveOps integration (Firebase Analytics, Crashlytics, Remote Config, AppLovin MAX, Adjust); URP and GC optimization for low-end Android devices.</div>
+        <div class="exp-desc">Developer of hybrid-casual mobile puzzle games released on Google Play — Link Shoot, Bubble Release and Sand Shatter Sort — plus titles for an external publisher currently in testing and soft launch. Core gameplay loops, level progression and fail/retry flows with data-driven level configs; LiveOps integration (Firebase Analytics, Crashlytics, Remote Config, AppLovin MAX, Adjust); URP and GC optimization for low-end Android devices.</div>
       </div>
       <div class="exp-period">Jan 2026 – Present</div>
     </div>
@@ -682,14 +735,6 @@
       <div class="contact-label">Email</div>
       <div class="contact-value">berkayyguneri@hotmail.com</div>
     </a>
-    <div class="contact-item">
-      <div class="contact-label">Location</div>
-      <div class="contact-value">Samsun, Turkey</div>
-    </div>
-    <div class="contact-item">
-      <div class="contact-label">Phone</div>
-      <div class="contact-value">+90 530 932 33 62</div>
-    </div>
     <div class="contact-item">
       <div class="contact-label">Education</div>
       <div class="contact-value">B.A. Digital Game Design<br>Beykoz University, 2025</div>
