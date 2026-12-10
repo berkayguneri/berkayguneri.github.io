@@ -1,793 +1,887 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berkay Guneri — Unity Game Developer</title>
-<meta name="description" content="Unity Game Developer building hybrid-casual mobile games and online co-op PC games. C#, Unity 6, URP, HDRP, Netcode for GameObjects, Steamworks, LiveOps (Firebase, AppLovin MAX, Adjust).">
+<meta name="description" content="Unity Game Developer with 8 titles on Steam, Google Play and the App Store. Gameplay, online multiplayer (Netcode for GameObjects, Steamworks) and hybrid-casual mobile LiveOps.">
 <meta property="og:title" content="Berkay Guneri — Unity Game Developer">
-<meta property="og:description" content="Hybrid-casual mobile games at BitRaiders Games (Link Shoot, Bubble Release, Sand Shatter Sort, Bottle Shuffle, Egg Sort Jam), Who Pressed It?! (online co-op puzzle, Steam), The Dark Legacy (Steam) and Wordalist (Google Play).">
-<meta property="og:image" content="https://berkayguneri.github.io/assets/who-pressed-it.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237c6af7'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%23fff'%3EBG%3C/text%3E%3C/svg%3E">
+<meta property="og:description" content="Who Pressed It?! (online co-op, Steam), The Dark Legacy, and hybrid-casual mobile games at BitRaiders: Link Shoot, Bubble Release, Sand Shatter Sort, Bottle Shuffle, Egg Sort Jam.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://berkayguneri.github.io/">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<meta property="og:image" content="https://berkayguneri.github.io/assets/who-pressed-it.jpg">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237c6af7'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%23fff'%3EBG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  })();
+</script>
 <style>
-  :root {
+  :root, [data-theme="dark"] {
     --bg: #0a0a0f;
-    --surface: #111118;
-    --border: #1e1e2e;
+    --surface: #12121b;
+    --card: #14141e;
+    --card-hover: #191926;
+    --border: #23233a;
     --accent: #7c6af7;
     --accent2: #3de8c5;
-    --text: #e8e8f0;
-    --muted: #6b6b80;
-    --card: #13131c;
+    --text: #ececf4;
+    --muted: #8a8aa3;
+    --grid: rgba(124,106,247,0.045);
+    --glow: rgba(124,106,247,0.16);
+    --nav: rgba(10,10,15,0.72);
+    --shadow: 0 20px 60px rgba(0,0,0,0.45);
+  }
+  [data-theme="light"] {
+    --bg: #f6f6fb;
+    --surface: #ffffff;
+    --card: #ffffff;
+    --card-hover: #f1f0fd;
+    --border: #e1e0ef;
+    --accent: #5b4bd6;
+    --accent2: #0d9c82;
+    --text: #17172a;
+    --muted: #5f6078;
+    --grid: rgba(91,75,214,0.06);
+    --glow: rgba(91,75,214,0.12);
+    --nav: rgba(246,246,251,0.8);
+    --shadow: 0 20px 50px rgba(40,30,120,0.12);
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; }
-
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'Space Mono', monospace;
+    font-family: 'Space Mono', ui-monospace, monospace;
     font-size: 14px;
     line-height: 1.7;
     overflow-x: hidden;
+    transition: background .4s ease, color .4s ease;
   }
-
-  /* Noise overlay */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 9999;
-    opacity: 0.4;
-  }
-
-  /* Grid lines */
   body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: 
-      linear-gradient(rgba(124,106,247,0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(124,106,247,0.03) 1px, transparent 1px);
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
     background-size: 60px 60px;
-    pointer-events: none;
-    z-index: 0;
   }
+  a { color: inherit; }
+  img, video { max-width: 100%; display: block; }
+  ::selection { background: var(--accent); color: #fff; }
 
-  /* HERO */
-  .hero {
-    position: relative;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    padding: 0 6vw;
-    z-index: 1;
+  /* ---------- NAV ---------- */
+  .progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--accent), var(--accent2)); z-index: 60; }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 14px 6vw;
+    transition: background .3s ease, border-color .3s ease, padding .3s ease;
+    border-bottom: 1px solid transparent;
   }
+  nav.scrolled { background: var(--nav); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--border); padding: 10px 6vw; }
+  .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px; text-decoration: none; letter-spacing: -0.02em; }
+  .logo span { color: var(--accent); }
+  .nav-right { display: flex; align-items: center; gap: 8px; }
+  .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+    padding: 8px 12px; border-radius: 999px; transition: color .2s, background .2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--text); background: var(--glow); }
+  .theme-toggle {
+    width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: var(--card);
+    color: var(--text); cursor: pointer; display: grid; place-items: center; font-size: 15px; transition: transform .3s, border-color .2s;
+  }
+  .theme-toggle:hover { border-color: var(--accent); transform: rotate(20deg); }
 
+  /* ---------- HERO ---------- */
+  .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 110px 6vw 80px; z-index: 1; overflow: hidden; }
+  #particles { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
   .hero-glow {
-    position: absolute;
-    width: 600px;
-    height: 600px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(124,106,247,0.12) 0%, transparent 70%);
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    pointer-events: none;
+    position: absolute; width: 720px; height: 720px; border-radius: 50%;
+    background: radial-gradient(circle, var(--glow) 0%, transparent 65%);
+    top: 50%; left: 60%; transform: translate(-50%, -50%); pointer-events: none; z-index: 0;
+    animation: drift 14s ease-in-out infinite alternate;
   }
-
-  .hero-content {
-    max-width: 900px;
-  }
-
+  @keyframes drift { to { transform: translate(-40%, -58%) scale(1.1); } }
+  .hero-content { position: relative; z-index: 1; max-width: 920px; pointer-events: none; }
+  .hero-content a, .hero-content button { pointer-events: auto; }
   .hero-tag {
-    display: inline-block;
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent2);
-    border: 1px solid rgba(61,232,197,0.3);
-    padding: 4px 12px;
-    margin-bottom: 32px;
-    animation: fadeUp 0.6s ease both;
+    display: inline-flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--accent2); border: 1px solid color-mix(in srgb, var(--accent2) 35%, transparent); padding: 6px 14px; margin-bottom: 28px; border-radius: 999px;
   }
-
-  h1 {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(48px, 8vw, 96px);
-    font-weight: 800;
-    line-height: 0.95;
-    letter-spacing: -0.03em;
-    margin-bottom: 24px;
-    animation: fadeUp 0.6s 0.1s ease both;
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); flex-shrink: 0; animation: ping 2s infinite; }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent2) 60%, transparent); } 80%, 100% { box-shadow: 0 0 0 10px transparent; } }
+  h1 { font-family: 'Syne', sans-serif; font-size: clamp(54px, 10vw, 128px); font-weight: 800; line-height: .9; letter-spacing: -0.04em; margin-bottom: 26px; }
+  h1 .line { display: block; overflow: hidden; padding-bottom: .06em; }
+  h1 .ch { display: inline-block; transform: translateY(110%); animation: rise .9s cubic-bezier(.2,.8,.2,1) forwards; }
+  h1 .line.grad-line .ch { background: linear-gradient(120deg, var(--accent) 0%, var(--accent2) 100%); background-size: 600% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  @keyframes rise { to { transform: translateY(0); } }
+  .typed { font-size: clamp(15px, 2vw, 19px); color: var(--text); margin-bottom: 18px; min-height: 1.7em; }
+  .typed .caret { display: inline-block; width: .6em; height: 1.1em; vertical-align: -0.15em; background: var(--accent2); margin-left: 3px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hero-desc { font-size: 15px; color: var(--muted); max-width: 580px; margin-bottom: 38px; }
+  .hero-desc strong { color: var(--text); font-weight: 700; }
+  .fade-in { opacity: 0; transform: translateY(18px); animation: fadeUp .8s ease forwards; }
+  @keyframes fadeUp { to { opacity: 1; transform: none; } }
+  .scroll-hint {
+    position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); z-index: 1;
+    width: 22px; height: 36px; border: 1.5px solid var(--muted); border-radius: 12px; opacity: .6;
   }
+  .scroll-hint::after { content: ''; position: absolute; left: 50%; top: 7px; width: 3px; height: 7px; border-radius: 2px; background: var(--muted); transform: translateX(-50%); animation: wheel 1.8s infinite; }
+  @keyframes wheel { 0% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, 12px); } }
 
-  h1 span {
-    display: block;
-    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .hero-desc {
-    font-size: 15px;
-    color: var(--muted);
-    max-width: 520px;
-    margin-bottom: 40px;
-    animation: fadeUp 0.6s 0.2s ease both;
-  }
-
-  .hero-links {
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
-    animation: fadeUp 0.6s 0.3s ease both;
-  }
-
+  /* ---------- BUTTONS ---------- */
+  .btns { display: flex; gap: 14px; flex-wrap: wrap; }
   .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 24px;
-    font-family: 'Space Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    text-decoration: none;
-    border: 1px solid;
-    transition: all 0.2s ease;
-    cursor: pointer;
+    --b: var(--border);
+    position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px;
+    font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none;
+    border: 1px solid var(--b); border-radius: 10px; color: var(--text); background: var(--card); cursor: pointer;
+    box-shadow: 0 4px 0 var(--b); transform: translateY(0);
+    transition: transform .12s ease, box-shadow .12s ease, border-color .2s, background .2s, color .2s;
   }
+  .btn:hover { --b: var(--accent); color: var(--accent); transform: translateY(-2px); box-shadow: 0 6px 0 var(--b); }
+  .btn:active { transform: translateY(4px); box-shadow: 0 0 0 var(--b); }
+  .btn-primary { --b: #4c3cc4; background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-primary:hover { color: #fff; background: color-mix(in srgb, var(--accent) 88%, #fff); --b: #4c3cc4; }
+  .btn-steam { --b: #0e5c4c; background: var(--accent2); border-color: var(--accent2); color: #06221c; font-weight: 700; }
+  .btn-steam:hover { color: #06221c; background: color-mix(in srgb, var(--accent2) 85%, #fff); --b: #0e5c4c; }
 
-  .btn-primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
+  /* ---------- STATS ---------- */
+  .stats { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--surface); }
+  .stat { padding: 34px 6vw; border-right: 1px solid var(--border); }
+  .stat:last-child { border-right: 0; }
+  .stat-num { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(34px, 4.5vw, 54px); line-height: 1; background: linear-gradient(120deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .stat-label { margin-top: 8px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+  /* ---------- SECTIONS ---------- */
+  section { position: relative; z-index: 1; padding: 100px 6vw; overflow-x: clip; }
+  .section-label { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; display: flex; align-items: center; gap: 12px; }
+  .section-label::before { content: ''; width: 28px; height: 1px; background: var(--accent); }
+  h2 { font-family: 'Syne', sans-serif; font-size: clamp(32px, 5vw, 56px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; margin-bottom: 44px; }
+
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0s); }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ---------- FEATURED ---------- */
+  .featured { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; background: var(--card); box-shadow: var(--shadow); margin-bottom: 56px; }
+  .featured-media { position: relative; background: #000; min-height: 280px; }
+  .featured-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .media-badge { position: absolute; top: 16px; left: 16px; display: inline-flex; align-items: center; gap: 8px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #fff; background: rgba(0,0,0,.55); backdrop-filter: blur(6px); padding: 6px 12px; border-radius: 999px; }
+  .media-badge .dot { background: #ff4d6d; animation: none; }
+  .featured-body { padding: 38px; display: flex; flex-direction: column; }
+  .chip { align-self: flex-start; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent2); border: 1px solid color-mix(in srgb, var(--accent2) 30%, transparent); padding: 3px 10px; border-radius: 999px; margin-bottom: 14px; }
+  .featured-body h3 { font-family: 'Syne', sans-serif; font-size: clamp(30px, 3.4vw, 44px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; margin-bottom: 10px; }
+  .release { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+  .featured-body ul { list-style: none; color: var(--muted); font-size: 13px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 22px; }
+  .featured-body li { padding-left: 18px; position: relative; }
+  .featured-body li::before { content: '▸'; position: absolute; left: 0; color: var(--accent2); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 22px; }
+  .tag { font-size: 10px; letter-spacing: .06em; color: var(--muted); border: 1px solid var(--border); padding: 3px 9px; border-radius: 6px; }
+  .featured-body .btns { margin-top: auto; }
+
+  /* ---------- FILTERS + CARDS ---------- */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+  .filter {
+    font-family: inherit; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; cursor: pointer;
+    padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--muted); transition: all .2s;
   }
+  .filter:hover { color: var(--text); border-color: var(--accent); }
+  .filter.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .filter .count { opacity: .6; margin-left: 6px; }
 
-  .btn-primary:hover {
-    background: transparent;
-    color: var(--accent);
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; perspective: 1200px; }
+  .card {
+    position: relative; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; overflow: hidden;
+    transition: transform .25s ease, border-color .25s, background .25s, opacity .8s ease, box-shadow .25s;
+    display: flex; flex-direction: column;
   }
+  .card::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), var(--glow), transparent 45%); opacity: 0; transition: opacity .3s; }
+  .card:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); background: var(--card-hover); box-shadow: var(--shadow); }
+  .card:hover::after { opacity: 1; }
+  .card.hide { display: none; }
+  .card.pop { animation: pop .45s cubic-bezier(.2,.8,.2,1); }
+  @keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.97); } }
+  .card-thumb { margin: -24px -24px 20px; aspect-ratio: 460 / 215; object-fit: cover; width: calc(100% + 48px); max-width: none; border-bottom: 1px solid var(--border); }
+  .app-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .app-icon { width: 60px; height: 60px; border-radius: 14px; flex-shrink: 0; border: 1px solid var(--border); transition: transform .3s; }
+  .card:hover .app-icon { transform: rotate(-6deg) scale(1.06); }
+  .platform { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent2); margin-bottom: 2px; }
+  .card h3 { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; }
+  .card p { color: var(--muted); font-size: 13px; margin: 8px 0 16px; }
+  .card .tags { margin-bottom: 16px; }
+  .card-link { margin-top: auto; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
+  .card-link span { transition: transform .2s; }
+  .card-link:hover span { transform: translateX(4px); }
 
-  .btn-ghost {
-    background: transparent;
-    border-color: var(--border);
-    color: var(--muted);
+  /* ---------- EXPERIENCE TIMELINE ---------- */
+  .timeline { position: relative; padding-left: 34px; }
+  .timeline::before { content: ''; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: var(--border); }
+  .timeline-fill { position: absolute; left: 7px; top: 6px; width: 2px; height: 0; background: linear-gradient(var(--accent), var(--accent2)); }
+  .t-item { position: relative; padding-bottom: 38px; }
+  .t-item:last-child { padding-bottom: 0; }
+  .t-item::before { content: ''; position: absolute; left: -34px; top: 5px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 2px solid var(--border); transition: border-color .4s, box-shadow .4s, background .4s; }
+  .t-item.visible::before { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 5px var(--glow); }
+  .t-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 16px; flex-wrap: wrap; }
+  .t-role { font-family: 'Syne', sans-serif; font-size: 21px; font-weight: 700; }
+  .t-date { font-size: 11px; color: var(--muted); letter-spacing: .06em; }
+  .t-company { color: var(--accent); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; margin: 2px 0 10px; }
+  .t-desc { color: var(--muted); font-size: 13px; max-width: 760px; }
+
+  /* ---------- SKILLS ---------- */
+  .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+  .skill { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+  .skill-cat { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent2); margin-bottom: 12px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--glow); color: var(--text); transition: transform .2s, background .2s; }
+  .pill:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--accent) 30%, transparent); }
+
+  /* ---------- CONTACT ---------- */
+  .contact-wrap { border: 1px solid var(--border); border-radius: 22px; padding: clamp(32px, 6vw, 72px); background: radial-gradient(800px circle at 0% 0%, var(--glow), transparent 55%), var(--card); text-align: center; }
+  .contact-wrap h2 { margin-bottom: 16px; }
+  .contact-wrap p { color: var(--muted); max-width: 520px; margin: 0 auto 26px; }
+  .contact-wrap .btns { justify-content: center; }
+  .mail { display: inline-block; font-family: 'Syne', sans-serif; font-weight: 700; font-size: clamp(17px, 3vw, 30px); text-decoration: none; margin-bottom: 30px; color: var(--accent); overflow-wrap: anywhere; }
+  .mail:hover { color: var(--accent2); }
+
+  footer { position: relative; z-index: 1; padding: 30px 6vw; border-top: 1px solid var(--border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 11px; color: var(--muted); }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+
+  /* ---------- GALLERY ---------- */
+  .gallery { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 14px; margin: -28px 0 64px; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+  .gallery::-webkit-scrollbar { height: 6px; }
+  .gallery::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  .shot { flex: 0 0 auto; width: clamp(220px, 26vw, 330px); aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); scroll-snap-align: start; cursor: zoom-in; position: relative; background: #000; padding: 0; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.8,.2,1), filter .3s; filter: saturate(.85) brightness(.9); }
+  .shot:hover img, .shot:focus-visible img { transform: scale(1.07); filter: none; }
+  .shot::after { content: '⤢'; position: absolute; right: 10px; bottom: 8px; color: #fff; font-size: 14px; opacity: 0; transition: opacity .2s; text-shadow: 0 1px 4px #000; }
+  .shot:hover::after { opacity: 1; }
+
+  .lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(5,5,10,.92); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 5vw; }
+  .lightbox.open { display: flex; animation: lbIn .25s ease; }
+  @keyframes lbIn { from { opacity: 0; } }
+  .lightbox img { max-width: 100%; max-height: 82vh; border-radius: 12px; box-shadow: 0 30px 80px rgba(0,0,0,.6); animation: lbImg .35s cubic-bezier(.2,.8,.2,1); }
+  @keyframes lbImg { from { transform: scale(.94); opacity: 0; } }
+  .lb-btn { position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #fff; font-size: 20px; cursor: pointer; display: grid; place-items: center; transition: background .2s; }
+  .lb-btn:hover { background: rgba(255,255,255,.16); }
+  .lb-close { top: 20px; right: 20px; }
+  .lb-prev { left: 20px; top: 50%; transform: translateY(-50%); }
+  .lb-next { right: 20px; top: 50%; transform: translateY(-50%); }
+  .lb-count { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,.7); font-size: 12px; letter-spacing: .15em; }
+
+  /* ---------- SECOND FEATURE (reversed) ---------- */
+  .featured.alt { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+  .featured.alt .featured-media { order: 2; }
+  .featured-media img.cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+  .featured:hover .featured-media img.cover { transform: scale(1.05); }
+
+  /* ---------- PHONES ---------- */
+  .sub-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 0 0 30px; }
+  .sub-head h3 { font-family: 'Syne', sans-serif; font-size: clamp(24px, 3vw, 34px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+  .sub-head p { color: var(--muted); font-size: 13px; max-width: 420px; }
+  .phones { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); margin-bottom: 72px; perspective: 1400px; }
+  .phone-item { position: relative; text-align: center; text-decoration: none; color: inherit; display: block; }
+  .phone-item::before { content: ''; position: absolute; left: 50%; top: 42%; width: 120%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--c) 45%, transparent) 0%, transparent 62%); opacity: .55; transition: opacity .4s, transform .6s; pointer-events: none; z-index: 0; }
+  .phone-item:hover::before { opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
+  .phone {
+    position: relative; z-index: 1; width: 100%; max-width: 190px; margin: 0 auto; aspect-ratio: 9 / 19; border-radius: 26px; padding: 7px;
+    background: linear-gradient(145deg, #2b2b3a, #0d0d14); box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset, 0 24px 50px rgba(0,0,0,.45);
+    transition: transform .5s cubic-bezier(.2,.8,.2,1); transform-style: preserve-3d;
   }
+  .phone::before { content: ''; position: absolute; top: 13px; left: 50%; transform: translateX(-50%); width: 28%; height: 9px; border-radius: 6px; background: #05050a; z-index: 2; }
+  .phone-screen { width: 100%; height: 100%; border-radius: 20px; overflow: hidden; background: #000; }
+  .phone-screen img { width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+  .phone-item:hover .phone-screen img { transform: scale(1.06); }
+  .phones .phone-item:nth-child(odd) .phone { transform: translateY(14px); }
+  .phone-item:hover .phone { transform: translateY(-10px) rotateY(-10deg) rotateX(4deg); }
+  .phone-meta { position: relative; z-index: 1; margin-top: 16px; }
+  .phone-meta .platform { margin-bottom: 0; }
+  .phone-meta h4 { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; line-height: 1.2; }
+  .phone-meta .go { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); opacity: 0; transform: translateY(-4px); transition: all .25s; display: inline-block; margin-top: 4px; }
+  .phone-item:hover .go, .phone-item:focus-visible .go { opacity: 1; transform: none; }
 
-  .btn-ghost:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
+  /* card color wash */
+  .card { --c: var(--accent); }
+  .card .wash { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--c) 26%, transparent), transparent 60%); opacity: .7; transition: opacity .3s; }
+  .card:hover .wash { opacity: 1; }
+  .card > *:not(.wash) { position: relative; z-index: 1; }
 
-  /* SECTIONS */
-  section {
-    position: relative;
-    z-index: 1;
-    padding: 80px 6vw;
-    border-top: 1px solid var(--border);
-  }
+  /* ---------- MARQUEE ---------- */
+  .marquee { position: relative; z-index: 1; overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--surface); padding: 18px 0; transform: rotate(-1.2deg) scale(1.02); margin: 30px 0; }
+  .marquee.flat { transform: none; margin: 0; }
+  .marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+  .marquee.rev .marquee-track { animation-direction: reverse; animation-duration: 46s; }
+  .marquee span { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(22px, 3.4vw, 42px); letter-spacing: -0.01em; text-transform: uppercase; white-space: nowrap; padding-right: 28px; color: var(--text); }
+  .marquee span.o { color: transparent; -webkit-text-stroke: 1px var(--muted); }
+  .marquee span.s { color: var(--accent); padding-right: 28px; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
 
-  .section-label {
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 48px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
+  /* ---------- GIANT BACKGROUND WORDS ---------- */
+  section > .ghost { position: absolute; top: 40px; right: -2vw; z-index: 0; pointer-events: none; user-select: none; font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(90px, 17vw, 260px); line-height: .8; letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 1px var(--border); opacity: .9; white-space: nowrap; will-change: transform; }
+  section > *:not(.ghost) { position: relative; z-index: 1; }
 
-  .section-label::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-    max-width: 120px;
-  }
+  /* ---------- CURSOR ---------- */
+  .cursor-glow { position: fixed; left: 0; top: 0; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%; pointer-events: none; z-index: 0; background: radial-gradient(circle, var(--glow) 0%, transparent 60%); opacity: 0; transition: opacity .4s; will-change: transform; }
+  .cursor-ring { position: fixed; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 1.5px solid var(--accent); pointer-events: none; z-index: 300; opacity: 0; transition: width .25s, height .25s, margin .25s, background .25s, border-color .25s, opacity .3s; will-change: transform; mix-blend-mode: normal; }
+  .cursor-ring.big { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: color-mix(in srgb, var(--accent) 14%, transparent); border-color: var(--accent2); }
+  .cursor-ring.zoom::after { content: '+'; position: absolute; inset: 0; display: grid; place-items: center; color: var(--accent2); font-size: 20px; }
+  .cursor-ring.down { width: 24px; height: 24px; margin: -12px 0 0 -12px; }
+  body.has-cursor .cursor-glow, body.has-cursor .cursor-ring { opacity: 1; }
 
-  h2 {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(28px, 4vw, 48px);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    margin-bottom: 40px;
-  }
-
-  /* SKILLS */
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-  }
-
-  .skill-item {
-    background: var(--card);
-    padding: 24px;
-    transition: background 0.2s;
-  }
-
-  .skill-item:hover {
-    background: var(--surface);
-  }
-
-  .skill-category {
-    font-size: 10px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--accent2);
-    margin-bottom: 8px;
-  }
-
-  .skill-list {
-    color: var(--text);
-    font-size: 13px;
-    line-height: 1.8;
-  }
-
-  /* PROJECTS */
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-  }
-
-  .project-card {
-    background: var(--card);
-    padding: 32px;
-    transition: background 0.2s;
-    position: relative;
-  }
-
-  .project-card:hover {
-    background: var(--surface);
-  }
-
-  .project-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 3px;
-    height: 0;
-    background: linear-gradient(var(--accent), var(--accent2));
-    transition: height 0.3s ease;
-  }
-
-  .project-card:hover::before {
-    height: 100%;
-  }
-
-  .project-badge {
-    display: inline-block;
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent2);
-    border: 1px solid rgba(61,232,197,0.25);
-    padding: 2px 8px;
-    margin-bottom: 16px;
-  }
-
-  .project-card h3 {
-    font-family: 'Syne', sans-serif;
-    font-size: 20px;
-    font-weight: 700;
-    margin-bottom: 8px;
-    letter-spacing: -0.01em;
-  }
-
-  .project-desc {
-    color: var(--muted);
-    font-size: 13px;
-    margin-bottom: 20px;
-  }
-
-  .project-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 20px;
-  }
-
-  .tag {
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    border: 1px solid var(--border);
-    padding: 2px 8px;
-  }
-
-  .project-link {
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent);
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .project-link:hover { color: var(--accent2); }
-
-  /* FEATURED */
-  .featured {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    border: 1px solid var(--border);
-    background: var(--card);
-    margin-bottom: 1px;
-  }
-  .featured-media { position: relative; overflow: hidden; background: #000; }
-  .featured-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
-  .featured:hover .featured-media img { transform: scale(1.03); }
-  .featured-body { padding: 36px; display: flex; flex-direction: column; gap: 4px; }
-  .featured-body h3 { font-family: 'Syne', sans-serif; font-size: clamp(26px, 3vw, 36px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; margin-bottom: 8px; }
-  .featured-body ul { list-style: none; color: var(--muted); font-size: 13px; margin: 8px 0 20px; display: flex; flex-direction: column; gap: 6px; }
-  .featured-body li::before { content: '▸ '; color: var(--accent2); }
-  .featured-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: auto; }
-  .status { color: var(--accent2); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
-  .project-thumb { width: calc(100% + 64px); margin: -32px -32px 24px; aspect-ratio: 460 / 215; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
-
-  .app-head { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
-  .app-icon { width: 64px; height: 64px; border-radius: 14px; flex-shrink: 0; border: 1px solid var(--border); }
-  .app-head h3 { margin-bottom: 0; }
-  .app-head .project-badge { margin-bottom: 6px; }
-
-  /* EXPERIENCE */
-  .exp-list { display: flex; flex-direction: column; gap: 1px; }
-
-  .exp-item {
-    background: var(--card);
-    border: 1px solid var(--border);
-    padding: 28px 32px;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 16px;
-    align-items: start;
-    transition: background 0.2s;
-  }
-
-  .exp-item:hover { background: var(--surface); }
-
-  .exp-role {
-    font-family: 'Syne', sans-serif;
-    font-size: 18px;
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-
-  .exp-company {
-    color: var(--accent);
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-  }
-
-  .exp-desc {
-    color: var(--muted);
-    font-size: 13px;
-  }
-
-  .exp-period {
-    font-size: 11px;
-    color: var(--muted);
-    text-align: right;
-    white-space: nowrap;
-    margin-top: 4px;
-  }
-
-  /* CONTACT */
-  .contact-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-  }
-
-  .contact-item {
-    background: var(--card);
-    padding: 28px;
-    text-decoration: none;
-    color: inherit;
-    transition: background 0.2s;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .contact-item:hover { background: var(--surface); }
-
-  .contact-label {
-    font-size: 10px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--accent2);
-  }
-
-  .contact-value {
-    font-size: 14px;
-    color: var(--text);
-  }
-
-  /* FOOTER */
-  footer {
-    position: relative;
-    z-index: 1;
-    padding: 32px 6vw;
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
-  }
-
-  .footer-name {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: 16px;
-    letter-spacing: -0.01em;
-  }
-
-  .footer-copy {
-    font-size: 11px;
-    color: var(--muted);
-  }
-
-  /* ANIMATIONS */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .reveal {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
-
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  @media (max-width: 860px) {
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 900px) {
     .featured { grid-template-columns: 1fr; }
-    .featured-body { padding: 28px 24px; }
+    .featured-media { aspect-ratio: 16 / 9; min-height: 0; }
+    .featured.alt { grid-template-columns: 1fr; }
+    .featured.alt .featured-media { order: 0; }
+    .nav-links li.hide-sm { display: none; }
+    .phones { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 30px 6vw 10px; margin-left: -6vw; margin-right: -6vw; scrollbar-width: none; }
+    .phones::-webkit-scrollbar { display: none; }
+    .phone-item { flex: 0 0 42%; scroll-snap-align: center; }
+    .phones .phone-item:nth-child(odd) .phone { transform: none; }
+  }
+  @media (max-width: 700px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(2) { border-right: 0; }
+    .stat:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+    section { padding: 76px 16px; }
+    .hero { padding: 100px 16px 90px; }
+    nav, nav.scrolled { padding-left: 16px; padding-right: 16px; }
+    .stat { padding: 26px 16px; }
+    .featured-body { padding: 26px 20px; }
+    .nav-links li:not(.keep) { display: none; }
+    .cards { grid-template-columns: 1fr; }
+    .btn { padding: 12px 16px; }
+    .phones { padding-left: 16px; padding-right: 16px; margin-left: -16px; margin-right: -16px; }
+    .phone-item { flex-basis: 58%; }
+    .gallery { margin-top: -36px; }
+    section > .ghost { font-size: 26vw; top: 30px; }
+    footer { padding: 26px 16px; }
   }
 
-  @media (max-width: 600px) {
-    .projects-grid { grid-template-columns: 1fr; }
-    .project-card { padding: 28px 20px; }
-    .project-thumb { width: calc(100% + 40px); margin: -28px -20px 20px; }
-    .exp-item { grid-template-columns: 1fr; }
-    .exp-period { text-align: left; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    .reveal, .fade-in { opacity: 1; transform: none; }
+    h1 .ch { transform: none; }
   }
 </style>
 </head>
 <body>
+<div class="progress" id="progress"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+  <button class="lb-btn lb-close" data-lb="close" aria-label="Close">✕</button>
+  <button class="lb-btn lb-prev" data-lb="prev" aria-label="Previous">‹</button>
+  <img id="lbImg" alt="">
+  <button class="lb-btn lb-next" data-lb="next" aria-label="Next">›</button>
+  <div class="lb-count" id="lbCount"></div>
+</div>
+
+<nav id="nav">
+  <a href="#top" class="logo">BG<span>.</span></a>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li class="hide-sm"><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li class="keep"><a href="Ali_Berkay_Guneri_CV.pdf" target="_blank" rel="noopener">CV ↓</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme">☾</button>
+  </div>
+</nav>
 
 <!-- HERO -->
-<section class="hero">
+<header class="hero" id="top">
+  <canvas id="particles" aria-hidden="true"></canvas>
   <div class="hero-glow"></div>
-  <div class="hero-content">
-    <div class="hero-tag">Unity Game Developer · Gameplay &amp; Multiplayer</div>
-    <h1>
-      Berkay<br>
-      <span>Guneri</span>
+  <div class="hero-content" data-speed="0.25">
+    <div class="hero-tag fade-in" style="animation-delay:.1s"><span class="dot"></span>Unity Game Developer</div>
+    <h1 aria-label="Berkay Guneri">
+      <span class="line" data-split aria-hidden="true">Berkay</span>
+      <span class="line grad-line" data-split aria-hidden="true">Guneri</span>
     </h1>
-    <p class="hero-desc">
-      Building hybrid-casual mobile games at BitRaiders Games and leading development of <strong style="color:var(--text)">Who Pressed It?!</strong>, an online co-op puzzle game coming to Steam in January 2027. Shipped on Steam, Google Play and the App Store. C# · Unity 6 · Netcode
+    <div class="typed fade-in" style="animation-delay:.9s"><span id="typed">Gameplay Programmer</span><span class="caret"></span></div>
+    <p class="hero-desc fade-in" style="animation-delay:1.05s">
+      Building hybrid-casual mobile games at <strong>BitRaiders Games</strong> and leading development of <strong>Who Pressed It?!</strong>, an online co-op puzzle game coming to Steam in January 2027.
     </p>
-    <div class="hero-links">
-      <a href="mailto:berkayyguneri@hotmail.com" class="btn btn-primary">✉ Contact Me</a>
-      <a href="Ali_Berkay_Guneri_CV.pdf" target="_blank" class="btn btn-ghost">↓ Download CV</a>
-      <a href="#projects" class="btn btn-ghost">→ Projects</a>
-      <a href="https://www.linkedin.com/in/berkay-g%C3%BCneri-b1149b224" target="_blank" rel="noopener" class="btn btn-ghost">↗ LinkedIn</a>
+    <div class="btns fade-in" style="animation-delay:1.2s">
+      <a href="#work" class="btn btn-primary">▶ See my work</a>
+      <a href="Ali_Berkay_Guneri_CV.pdf" target="_blank" rel="noopener" class="btn">↓ Download CV</a>
+      <a href="https://www.linkedin.com/in/berkay-g%C3%BCneri-b1149b224" target="_blank" rel="noopener" class="btn">↗ LinkedIn</a>
+    </div>
+  </div>
+  <a href="#stats" class="scroll-hint" aria-label="Scroll down"></a>
+</header>
+
+<!-- STATS -->
+<div class="stats" id="stats">
+  <div class="stat reveal"><div class="stat-num" data-count="8">8</div><div class="stat-label">Released &amp; upcoming titles</div></div>
+  <div class="stat reveal" style="--d:.08s"><div class="stat-num" data-count="3">3</div><div class="stat-label">Platforms · Steam, Play, App Store</div></div>
+  <div class="stat reveal" style="--d:.16s"><div class="stat-num" data-count="15">15</div><div class="stat-label">Languages localized</div></div>
+  <div class="stat reveal" style="--d:.24s"><div class="stat-num" data-count="3" data-suffix="+">3+</div><div class="stat-label">Years with Unity</div></div>
+</div>
+
+<div class="marquee flat" aria-hidden="true"><div class="marquee-track"><span class="">Unity</span><span class="s">✦</span><span class="o">C#</span><span class="s">✦</span><span class="">Multiplayer</span><span class="s">✦</span><span class="o">Mobile</span><span class="s">✦</span><span class="">Steam</span><span class="s">✦</span><span class="o">Netcode</span><span class="s">✦</span><span class="">LiveOps</span><span class="s">✦</span><span class="o">Gameplay</span><span class="s">✦</span><span class="">URP</span><span class="s">✦</span><span class="o">HDRP</span><span class="s">✦</span><span class="">Unity</span><span class="s">✦</span><span class="o">C#</span><span class="s">✦</span><span class="">Multiplayer</span><span class="s">✦</span><span class="o">Mobile</span><span class="s">✦</span><span class="">Steam</span><span class="s">✦</span><span class="o">Netcode</span><span class="s">✦</span><span class="">LiveOps</span><span class="s">✦</span><span class="o">Gameplay</span><span class="s">✦</span><span class="">URP</span><span class="s">✦</span><span class="o">HDRP</span><span class="s">✦</span></div></div>
+
+<!-- WORK -->
+<section id="work">
+  <div class="ghost" data-speed="-0.15" aria-hidden="true">WORK</div>
+  <div class="section-label reveal">Selected work</div>
+  <h2 class="reveal">Games I've built</h2>
+
+  <article class="featured reveal">
+    <div class="featured-media">
+      <video id="wpiVideo" src="assets/wpi-loop.mp4" poster="assets/wpi-poster.jpg" muted loop playsinline preload="metadata" aria-label="Who Pressed It?! gameplay footage"></video>
+      <span class="media-badge"><span class="dot"></span>Gameplay</span>
+    </div>
+    <div class="featured-body">
+      <span class="chip">Featured · PC · Steam</span>
+      <h3>Who Pressed It?!</h3>
+      <div class="release">Full release · January 2027</div>
+      <ul>
+        <li>Chaotic 2–4 player online co-op puzzle game: solve test chambers full of giant buttons, and try not to press the wrong one.</li>
+        <li>Server-authoritative multiplayer with Netcode for GameObjects over a custom Steam Networking Sockets transport.</li>
+        <li>Steam lobbies, friend invites and achievements via Steamworks.NET; localized into 15 languages.</li>
+        <li>Lead developer at Velora Studio, also running the Steam page, trailers and social media.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Unity 6 URP</span><span class="tag">Netcode for GameObjects</span><span class="tag">Steamworks.NET</span><span class="tag">Localization</span>
+      </div>
+      <div class="btns">
+        <a href="https://store.steampowered.com/app/5088790/" target="_blank" rel="noopener" class="btn btn-steam">♥ Wishlist on Steam</a>
+      </div>
+    </div>
+  </article>
+
+  <div class="gallery reveal" data-gallery="wpi">
+    <button class="shot" data-full="assets/shots/wpi-1.jpg" aria-label="Who Pressed It?! screenshot 1"><img src="assets/shots/wpi-1-t.jpg" alt="Who Pressed It?! screenshot 1" loading="lazy"></button>
+    <button class="shot" data-full="assets/shots/wpi-2.jpg" aria-label="Who Pressed It?! screenshot 2"><img src="assets/shots/wpi-2-t.jpg" alt="Who Pressed It?! screenshot 2" loading="lazy"></button>
+    <button class="shot" data-full="assets/shots/wpi-3.jpg" aria-label="Who Pressed It?! screenshot 3"><img src="assets/shots/wpi-3-t.jpg" alt="Who Pressed It?! screenshot 3" loading="lazy"></button>
+    <button class="shot" data-full="assets/shots/wpi-4.jpg" aria-label="Who Pressed It?! screenshot 4"><img src="assets/shots/wpi-4-t.jpg" alt="Who Pressed It?! screenshot 4" loading="lazy"></button>
+    <button class="shot" data-full="assets/shots/wpi-5.jpg" aria-label="Who Pressed It?! screenshot 5"><img src="assets/shots/wpi-5-t.jpg" alt="Who Pressed It?! screenshot 5" loading="lazy"></button>
+    <button class="shot" data-full="assets/shots/wpi-6.jpg" aria-label="Who Pressed It?! screenshot 6"><img src="assets/shots/wpi-6-t.jpg" alt="Who Pressed It?! screenshot 6" loading="lazy"></button>
+  </div>
+
+  <div class="sub-head reveal">
+    <h3>Mobile games at BitRaiders</h3>
+    <p>Hybrid-casual puzzle games I developed — gameplay, level systems, LiveOps and SDK integration. Art by the BitRaiders team.</p>
+  </div>
+  <div class="phones">
+    <a class="phone-item reveal" style="--c:#7b4dff;--d:0.00s" href="https://play.google.com/store/apps/details?id=com.BitRaiders.LinkShoot" target="_blank" rel="noopener">
+      <div class="phone"><div class="phone-screen"><img src="assets/shots/LinkShoot.jpg" alt="Link Shoot gameplay screenshot" loading="lazy"></div></div>
+      <div class="phone-meta"><div class="platform">Google Play</div><h4>Link Shoot</h4><span class="go">Open in Google Play →</span></div>
+    </a>
+    <a class="phone-item reveal" style="--c:#19a7e0;--d:0.07s" href="https://play.google.com/store/apps/details?id=com.BitRaiders.BubbleRelease" target="_blank" rel="noopener">
+      <div class="phone"><div class="phone-screen"><img src="assets/shots/BubbleRelease.jpg" alt="Bubble Release gameplay screenshot" loading="lazy"></div></div>
+      <div class="phone-meta"><div class="platform">Google Play</div><h4>Bubble Release</h4><span class="go">Open in Google Play →</span></div>
+    </a>
+    <a class="phone-item reveal" style="--c:#f2b632;--d:0.14s" href="https://play.google.com/store/apps/details?id=com.BitRaiders.SandShatterSort" target="_blank" rel="noopener">
+      <div class="phone"><div class="phone-screen"><img src="assets/shots/SandShatterSort.jpg" alt="Sand Shatter Sort gameplay screenshot" loading="lazy"></div></div>
+      <div class="phone-meta"><div class="platform">Google Play</div><h4>Sand Shatter Sort</h4><span class="go">Open in Google Play →</span></div>
+    </a>
+    <a class="phone-item reveal" style="--c:#3fcf6a;--d:0.21s" href="https://apps.apple.com/us/app/bottle-shuffle/id6779691338" target="_blank" rel="noopener">
+      <div class="phone"><div class="phone-screen"><img src="assets/shots/BottleShuffle.jpg" alt="Bottle Shuffle gameplay screenshot" loading="lazy"></div></div>
+      <div class="phone-meta"><div class="platform">App Store</div><h4>Bottle Shuffle</h4><span class="go">Open in App Store →</span></div>
+    </a>
+    <a class="phone-item reveal" style="--c:#ff7a3d;--d:0.28s" href="https://apps.apple.com/us/app/egg-sort-jam/id6767637410" target="_blank" rel="noopener">
+      <div class="phone"><div class="phone-screen"><img src="assets/shots/EggSortJam.jpg" alt="Egg Sort Jam gameplay screenshot" loading="lazy"></div></div>
+      <div class="phone-meta"><div class="platform">App Store</div><h4>Egg Sort Jam</h4><span class="go">Open in App Store →</span></div>
+    </a>
+  </div>
+
+  <article class="featured alt reveal">
+    <div class="featured-media">
+      <img class="cover" src="assets/shots/tdl-1.jpg" alt="The Dark Legacy screenshot" loading="lazy">
+      <span class="media-badge"><span class="dot" style="background:var(--accent2)"></span>PC · Steam</span>
+    </div>
+    <div class="featured-body">
+      <span class="chip">Self-published · HDRP</span>
+      <h3>The Dark Legacy</h3>
+      <div class="release">First-person psychological horror</div>
+      <ul>
+        <li>Exploration and puzzle experience themed around memory and obsession.</li>
+        <li>Built modular interaction, inventory and cutscene systems in Unity HDRP.</li>
+        <li>Ran the Steam page, trailers, screenshots and community myself.</li>
+      </ul>
+      <div class="tags"><span class="tag">Unity HDRP</span><span class="tag">Horror</span><span class="tag">Cinematics</span></div>
+      <div class="btns"><a href="https://store.steampowered.com/app/3679470/The_Dark_Legacy/" target="_blank" rel="noopener" class="btn">↗ View on Steam</a></div>
+    </div>
+  </article>
+  <div class="gallery reveal" data-gallery="tdl">
+    <button class="shot" data-full="assets/shots/tdl-1.jpg" aria-label="The Dark Legacy screenshot 1"><img src="assets/shots/tdl-1-t.jpg" alt="The Dark Legacy screenshot 1" loading="lazy"></button>
+    <button class="shot" data-full="assets/shots/tdl-2.jpg" aria-label="The Dark Legacy screenshot 2"><img src="assets/shots/tdl-2-t.jpg" alt="The Dark Legacy screenshot 2" loading="lazy"></button>
+    <button class="shot" data-full="assets/shots/tdl-3.jpg" aria-label="The Dark Legacy screenshot 3"><img src="assets/shots/tdl-3-t.jpg" alt="The Dark Legacy screenshot 3" loading="lazy"></button>
+    <button class="shot" data-full="assets/shots/tdl-4.jpg" aria-label="The Dark Legacy screenshot 4"><img src="assets/shots/tdl-4-t.jpg" alt="The Dark Legacy screenshot 4" loading="lazy"></button>
+    <button class="shot" data-full="assets/shots/tdl-5.jpg" aria-label="The Dark Legacy screenshot 5"><img src="assets/shots/tdl-5-t.jpg" alt="The Dark Legacy screenshot 5" loading="lazy"></button>
+    <button class="shot" data-full="assets/shots/tdl-6.jpg" aria-label="The Dark Legacy screenshot 6"><img src="assets/shots/tdl-6-t.jpg" alt="The Dark Legacy screenshot 6" loading="lazy"></button>
+  </div>
+
+  <div class="sub-head reveal"><h3>More projects</h3></div>
+  <div class="cards">
+    <article class="card reveal" style="--c:#3de8c5">
+      <span class="wash"></span>
+      <div class="platform">Android · Google Play</div>
+      <h3>Wordalist</h3>
+      <p>Wordle-inspired word puzzle with time/attempt-limited mechanics, theme variants and weather-like effects. Solo developed and published with AdMob.</p>
+      <div class="tags"><span class="tag">Unity</span><span class="tag">AdMob</span><span class="tag">Solo</span></div>
+      <a href="https://play.google.com/store/apps/details?id=com.BGamingStudio.Wordalist" target="_blank" rel="noopener" class="card-link">View on Play Store <span>→</span></a>
+    </article>
+    <article class="card reveal" style="--c:#ff4d6d;--d:.06s">
+      <span class="wash"></span>
+      <div class="platform">PC · Roguelike</div>
+      <h3>Rogue's Ascent</h3>
+      <p>2D roguelike action game with procedural level generation, unlockable abilities and weapons, VFX-driven feedback and boss loops.</p>
+      <div class="tags"><span class="tag">Unity</span><span class="tag">Procedural</span><span class="tag">2D</span></div>
+    </article>
+    <article class="card reveal" style="--c:#f2b632;--d:.12s">
+      <span class="wash"></span>
+      <div class="platform">Mobile · Prototypes</div>
+      <h3>ATM Rush &amp; Helix Jump style</h3>
+      <p>Gate-based stacking and arcade prototypes with satisfying end-line resolution, DOTween animations, smooth movement and AdMob integration.</p>
+      <div class="tags"><span class="tag">Unity</span><span class="tag">DOTween</span><span class="tag">Arcade</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="ghost" data-speed="-0.12" aria-hidden="true">HISTORY</div>
+  <div class="section-label reveal">History</div>
+  <h2 class="reveal">Experience</h2>
+  <div class="timeline" id="timeline">
+    <div class="timeline-fill" id="timelineFill"></div>
+    <div class="t-item reveal">
+      <div class="t-head"><div class="t-role">Unity Game Developer</div><div class="t-date">Jan 2026 – Present</div></div>
+      <div class="t-company">BitRaiders Games</div>
+      <div class="t-desc">Developer of five live hybrid-casual puzzle games — Link Shoot, Bubble Release and Sand Shatter Sort on Google Play; Bottle Shuffle and Egg Sort Jam on the App Store for an external publisher. Core loops, level progression and fail/retry flows on data-driven configs; LiveOps stack (Firebase Analytics, Crashlytics, Remote Config, AppLovin MAX, Adjust, Facebook SDK); URP and GC optimization for low-end Android.</div>
+    </div>
+    <div class="t-item reveal">
+      <div class="t-head"><div class="t-role">Lead Developer</div><div class="t-date">Jul 2026 – Present</div></div>
+      <div class="t-company">Velora Studio · Indie</div>
+      <div class="t-desc">Building Who Pressed It?!, a 2–4 player online co-op puzzle game in Unity 6. Server-authoritative multiplayer on Netcode for GameObjects with a custom Steam Networking Sockets transport; Steam lobbies, invites and achievements; modular room, interaction, throwable and emote systems; localization into 15 languages; Steam store setup, trailers and social media.</div>
+    </div>
+    <div class="t-item reveal">
+      <div class="t-head"><div class="t-role">Unity Game Developer</div><div class="t-date">Jul 2024 – Nov 2024 · Istanbul</div></div>
+      <div class="t-company">IMDIE</div>
+      <div class="t-desc">Developed core gameplay for a 2D pixel-art roguelike and tuned movement and combat feel. Resolved performance and UX issues through profiling and playtesting in daily iterations.</div>
+    </div>
+    <div class="t-item reveal">
+      <div class="t-head"><div class="t-role">Unity Game Developer</div><div class="t-date">Mar 2024 – Apr 2024 · Istanbul</div></div>
+      <div class="t-company">OYEDU</div>
+      <div class="t-desc">Built prototypes and content for 3D educational games targeting middle and high school students.</div>
+    </div>
+    <div class="t-item reveal">
+      <div class="t-head"><div class="t-role">B.A. Digital Game Design</div><div class="t-date">2020 – 2025</div></div>
+      <div class="t-company">Beykoz University</div>
+      <div class="t-desc">Turkish (Native) · English (Intermediate, B1)</div>
     </div>
   </div>
 </section>
 
 <!-- SKILLS -->
-<section>
-  <div class="section-label">Expertise</div>
-  <h2>Technical Skills</h2>
-  <div class="skills-grid reveal">
-    <div class="skill-item">
-      <div class="skill-category">Languages</div>
-      <div class="skill-list">C#</div>
-    </div>
-    <div class="skill-item">
-      <div class="skill-category">Game Engines</div>
-      <div class="skill-list">Unity 6<br>URP · HDRP</div>
-    </div>
-    <div class="skill-item">
-      <div class="skill-category">Systems</div>
-      <div class="skill-list">OOP · SOLID<br>ScriptableObjects<br>Event-driven Architecture</div>
-    </div>
-    <div class="skill-item">
-      <div class="skill-category">Multiplayer &amp; Platform</div>
-      <div class="skill-list">Netcode for GameObjects<br>Steamworks.NET (Lobbies · P2P · Achievements)<br>Steam Release Pipeline</div>
-    </div>
-    <div class="skill-item">
-      <div class="skill-category">SDKs &amp; LiveOps</div>
-      <div class="skill-list">Firebase (Analytics · Crashlytics · Remote Config)<br>AppLovin MAX · AdMob<br>Adjust · Facebook SDK</div>
-    </div>
-    <div class="skill-item">
-      <div class="skill-category">Tools</div>
-      <div class="skill-list">Git · Visual Studio · Rider<br>Trello · Notion · Jira</div>
-    </div>
-    <div class="skill-item">
-      <div class="skill-category">Libraries</div>
-      <div class="skill-list">DOTween · Cinemachine · Timeline<br>Input System · Unity Localization<br>Post Processing</div>
-    </div>
-    <div class="skill-item">
-      <div class="skill-category">Areas</div>
-      <div class="skill-list">Gameplay Programming<br>Online Multiplayer · Mobile Optimization<br>AI State Machines · Level Design · UI Systems</div>
-    </div>
+<section id="skills">
+  <div class="ghost" data-speed="-0.12" aria-hidden="true">TOOLBOX</div>
+  <div class="section-label reveal">Toolbox</div>
+  <h2 class="reveal">Technical skills</h2>
+  <div class="skills">
+    <div class="skill reveal"><div class="skill-cat">Engine &amp; Language</div><div class="pills"><span class="pill">Unity 6</span><span class="pill">URP</span><span class="pill">HDRP</span><span class="pill">C#</span></div></div>
+    <div class="skill reveal" style="--d:.06s"><div class="skill-cat">Multiplayer &amp; Platform</div><div class="pills"><span class="pill">Netcode for GameObjects</span><span class="pill">Steamworks.NET</span><span class="pill">Steam Lobbies &amp; P2P</span><span class="pill">Achievements</span></div></div>
+    <div class="skill reveal" style="--d:.12s"><div class="skill-cat">LiveOps &amp; SDKs</div><div class="pills"><span class="pill">Firebase</span><span class="pill">Crashlytics</span><span class="pill">Remote Config</span><span class="pill">AppLovin MAX</span><span class="pill">AdMob</span><span class="pill">Adjust</span><span class="pill">Facebook SDK</span></div></div>
+    <div class="skill reveal"><div class="skill-cat">Architecture</div><div class="pills"><span class="pill">OOP</span><span class="pill">SOLID</span><span class="pill">ScriptableObjects</span><span class="pill">Event-driven</span><span class="pill">Data-driven</span></div></div>
+    <div class="skill reveal" style="--d:.06s"><div class="skill-cat">Libraries</div><div class="pills"><span class="pill">DOTween</span><span class="pill">Cinemachine</span><span class="pill">Timeline</span><span class="pill">Input System</span><span class="pill">Localization</span><span class="pill">Post Processing</span></div></div>
+    <div class="skill reveal" style="--d:.12s"><div class="skill-cat">Tools &amp; Focus</div><div class="pills"><span class="pill">Git</span><span class="pill">Rider</span><span class="pill">Visual Studio</span><span class="pill">Jira</span><span class="pill">Notion</span><span class="pill">Mobile Optimization</span><span class="pill">AI State Machines</span><span class="pill">UI Systems</span></div></div>
   </div>
 </section>
 
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="section-label">Work</div>
-  <h2>Projects</h2>
-  <div class="featured reveal">
-    <a class="featured-media" href="https://store.steampowered.com/app/5088790/" target="_blank" rel="noopener">
-      <img src="assets/who-pressed-it.jpg" alt="Who Pressed It?! key art" loading="lazy">
-    </a>
-    <div class="featured-body">
-      <div class="project-badge" style="align-self:flex-start">Featured · PC · Steam</div>
-      <h3>Who Pressed It?!</h3>
-      <div class="status">Full release · January 2027</div>
-      <ul>
-        <li>Chaotic 2–4 player online co-op puzzle game: solve test chambers full of giant buttons, and try not to press the wrong one.</li>
-        <li>Server-authoritative multiplayer with Netcode for GameObjects over a custom Steam Networking Sockets transport.</li>
-        <li>Steam lobbies, friend invites and achievements via Steamworks.NET; localized into 15 languages.</li>
-        <li>Lead developer at Velora Studio, also handling the Steam page, trailers and social media.</li>
-      </ul>
-      <div class="project-tags">
-        <span class="tag">Unity 6 URP</span>
-        <span class="tag">Netcode for GameObjects</span>
-        <span class="tag">Steamworks.NET</span>
-        <span class="tag">Unity Localization</span>
-        <span class="tag">Co-op</span>
-      </div>
-      <div class="featured-actions">
-        <a href="https://store.steampowered.com/app/5088790/" target="_blank" rel="noopener" class="btn btn-primary">♥ Wishlist on Steam</a>
-      </div>
-    </div>
-  </div>
-  <div class="projects-grid reveal">
-    <div class="project-card">
-      <div class="app-head">
-        <img class="app-icon" src="assets/LinkShoot.png" alt="Link Shoot icon" loading="lazy">
-        <div>
-          <div class="project-badge">Android · Google Play</div>
-          <h3>Link Shoot</h3>
-        </div>
-      </div>
-      <p class="project-desc">Link matching colors to launch rockets and break apart colorful 3D puzzles. Released by BitRaiders Games — I was the developer; gameplay, level systems and SDK integration.</p>
-      <div class="project-tags">
-        <span class="tag">Unity URP</span>
-        <span class="tag">Puzzle</span>
-        <span class="tag">Hybrid-Casual</span>
-      </div>
-      <a href="https://play.google.com/store/apps/details?id=com.BitRaiders.LinkShoot" target="_blank" rel="noopener" class="project-link">View on Play Store →</a>
-    </div>
-    <div class="project-card">
-      <div class="app-head">
-        <img class="app-icon" src="assets/BubbleRelease.png" alt="Bubble Release icon" loading="lazy">
-        <div>
-          <div class="project-badge">Android · Google Play</div>
-          <h3>Bubble Release</h3>
-        </div>
-      </div>
-      <p class="project-desc">Cut ropes, match colorful fish and solve underwater puzzles. Released by BitRaiders Games — I was the developer; gameplay, level systems and SDK integration.</p>
-      <div class="project-tags">
-        <span class="tag">Unity URP</span>
-        <span class="tag">Puzzle</span>
-        <span class="tag">Hybrid-Casual</span>
-      </div>
-      <a href="https://play.google.com/store/apps/details?id=com.BitRaiders.BubbleRelease" target="_blank" rel="noopener" class="project-link">View on Play Store →</a>
-    </div>
-    <div class="project-card">
-      <div class="app-head">
-        <img class="app-icon" src="assets/SandShatterSort.png" alt="Sand Shatter Sort icon" loading="lazy">
-        <div>
-          <div class="project-badge">Android · Google Play</div>
-          <h3>Sand Shatter Sort</h3>
-        </div>
-      </div>
-      <p class="project-desc">Match colors, collect flowing sand and clear colorful sand puzzles. Released by BitRaiders Games — I was the developer; gameplay, level systems and SDK integration.</p>
-      <div class="project-tags">
-        <span class="tag">Unity URP</span>
-        <span class="tag">Sort Puzzle</span>
-        <span class="tag">Hybrid-Casual</span>
-      </div>
-      <a href="https://play.google.com/store/apps/details?id=com.BitRaiders.SandShatterSort" target="_blank" rel="noopener" class="project-link">View on Play Store →</a>
-    </div>
-    <div class="project-card">
-      <div class="app-head">
-        <img class="app-icon" src="assets/BottleShuffle.png" alt="Bottle Shuffle icon" loading="lazy">
-        <div>
-          <div class="project-badge">iOS · App Store</div>
-          <h3>Bottle Shuffle</h3>
-        </div>
-      </div>
-      <p class="project-desc">Color-matching shuffle puzzle: match boxes and bottles by color in the right order. Developed at BitRaiders Games for an external publisher; gameplay, level systems and SDK integration.</p>
-      <div class="project-tags">
-        <span class="tag">Unity URP</span>
-        <span class="tag">Puzzle</span>
-        <span class="tag">Hybrid-Casual</span>
-      </div>
-      <a href="https://apps.apple.com/us/app/bottle-shuffle/id6779691338" target="_blank" rel="noopener" class="project-link">View on App Store →</a>
-    </div>
-    <div class="project-card">
-      <div class="app-head">
-        <img class="app-icon" src="assets/EggSortJam.png" alt="Egg Sort Jam icon" loading="lazy">
-        <div>
-          <div class="project-badge">iOS · App Store</div>
-          <h3>Egg Sort Jam</h3>
-        </div>
-      </div>
-      <p class="project-desc">Slide colorful eggs across the grid and sort them into the right baskets. Developed at BitRaiders Games for an external publisher; gameplay, level systems and SDK integration.</p>
-      <div class="project-tags">
-        <span class="tag">Unity URP</span>
-        <span class="tag">Sort Puzzle</span>
-        <span class="tag">Hybrid-Casual</span>
-      </div>
-      <a href="https://apps.apple.com/us/app/egg-sort-jam/id6767637410" target="_blank" rel="noopener" class="project-link">View on App Store →</a>
-    </div>
-    <div class="project-card">
-      <img class="project-thumb" src="assets/the-dark-legacy.jpg" alt="The Dark Legacy key art" loading="lazy">
-      <div class="project-badge">PC · Steam</div>
-      <h3>The Dark Legacy</h3>
-      <p class="project-desc">First-person psychological horror exploration game themed around memory and obsession. Built in Unity HDRP with modular interaction, inventory and cutscene systems.</p>
-      <div class="project-tags">
-        <span class="tag">Unity HDRP</span>
-        <span class="tag">Horror</span>
-        <span class="tag">Modular Systems</span>
-        <span class="tag">UHFPS</span>
-      </div>
-      <a href="https://store.steampowered.com/app/3679470/The_Dark_Legacy/" target="_blank" rel="noopener" class="project-link">View on Steam →</a>
-    </div>
-    <div class="project-card">
-      <div class="project-badge">Android · Google Play</div>
-      <h3>Wordalist</h3>
-      <p class="project-desc">Wordle-inspired word puzzle game with time/attempt-limited mechanics, theme variants and weather-like effects. Integrated AdMob and published to Google Play.</p>
-      <div class="project-tags">
-        <span class="tag">Unity</span>
-        <span class="tag">Mobile</span>
-        <span class="tag">AdMob</span>
-        <span class="tag">Puzzle</span>
-      </div>
-      <a href="https://play.google.com/store/apps/details?id=com.BGamingStudio.Wordalist&hl=tr" target="_blank" rel="noopener" class="project-link">View on Play Store →</a>
-    </div>
-    <div class="project-card">
-      <div class="project-badge">PC · Roguelike</div>
-      <h3>Rogue's Ascent</h3>
-      <p class="project-desc">2D roguelike action game with procedural level generation, unlockable abilities and weapons, VFX-driven feedback and boss loops.</p>
-      <div class="project-tags">
-        <span class="tag">Unity</span>
-        <span class="tag">Procedural</span>
-        <span class="tag">Roguelike</span>
-        <span class="tag">2D</span>
-      </div>
-    </div>
-    <div class="project-card">
-      <div class="project-badge">Mobile · Arcade</div>
-      <h3>ATM Rush &amp; Helix Jump Style Prototypes</h3>
-      <p class="project-desc">Gate-based shape shifting and stacking arcade game with satisfying end-line resolution. DOTween animations, smooth damping movement and AdMob integration.</p>
-      <div class="project-tags">
-        <span class="tag">Unity</span>
-        <span class="tag">DOTween</span>
-        <span class="tag">Mobile</span>
-        <span class="tag">Arcade</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section>
-  <div class="section-label">History</div>
-  <h2>Experience</h2>
-  <div class="exp-list reveal">
-    <div class="exp-item">
-      <div>
-        <div class="exp-role">Unity Game Developer</div>
-        <div class="exp-company">BitRaiders Games</div>
-        <div class="exp-desc">Developer of hybrid-casual mobile puzzle games released on Google Play — Link Shoot, Bubble Release and Sand Shatter Sort — and, for an external publisher, Bottle Shuffle and Egg Sort Jam on the App Store. Core gameplay loops, level progression and fail/retry flows with data-driven level configs; LiveOps integration (Firebase Analytics, Crashlytics, Remote Config, AppLovin MAX, Adjust); URP and GC optimization for low-end Android devices.</div>
-      </div>
-      <div class="exp-period">Jan 2026 – Present</div>
-    </div>
-    <div class="exp-item">
-      <div>
-        <div class="exp-role">Lead Developer</div>
-        <div class="exp-company">Velora Studio · Indie</div>
-        <div class="exp-desc">Building Who Pressed It?!, a 2–4 player online co-op puzzle game in Unity 6. Server-authoritative multiplayer on Netcode for GameObjects with a custom Steam Networking Sockets transport; Steam lobbies, invites and achievements; modular room, interaction, throwable and emote systems; localization into 15 languages; Steam store setup, trailers and social media.</div>
-      </div>
-      <div class="exp-period">Jul 2026 – Present</div>
-    </div>
-    <div class="exp-item">
-      <div>
-        <div class="exp-role">Unity Game Developer</div>
-        <div class="exp-company">IMDIE</div>
-        <div class="exp-desc">Developed core gameplay for a 2D pixel-art roguelike. Tuned movement and combat feel. Collaborated in daily iterations; addressed performance and UX issues through profiling and testing.</div>
-      </div>
-      <div class="exp-period">Jul 2024 – Nov 2024<br>Istanbul</div>
-    </div>
-    <div class="exp-item">
-      <div>
-        <div class="exp-role">Unity Game Developer</div>
-        <div class="exp-company">OYEDU</div>
-        <div class="exp-desc">Built prototypes and content for 3D educational games targeting middle and high school students.</div>
-      </div>
-      <div class="exp-period">Mar 2024 – Apr 2024<br>Istanbul</div>
-    </div>
-  </div>
-</section>
+<div class="marquee rev" aria-hidden="true"><div class="marquee-track"><span class="">Who Pressed It?!</span><span class="s">✦</span><span class="o">Link Shoot</span><span class="s">✦</span><span class="">Bubble Release</span><span class="s">✦</span><span class="o">Sand Shatter Sort</span><span class="s">✦</span><span class="">Bottle Shuffle</span><span class="s">✦</span><span class="o">Egg Sort Jam</span><span class="s">✦</span><span class="">The Dark Legacy</span><span class="s">✦</span><span class="o">Wordalist</span><span class="s">✦</span><span class="">Who Pressed It?!</span><span class="s">✦</span><span class="o">Link Shoot</span><span class="s">✦</span><span class="">Bubble Release</span><span class="s">✦</span><span class="o">Sand Shatter Sort</span><span class="s">✦</span><span class="">Bottle Shuffle</span><span class="s">✦</span><span class="o">Egg Sort Jam</span><span class="s">✦</span><span class="">The Dark Legacy</span><span class="s">✦</span><span class="o">Wordalist</span><span class="s">✦</span></div></div>
 
 <!-- CONTACT -->
-<section>
-  <div class="section-label">Contact</div>
-  <h2>Get In Touch</h2>
-  <div class="contact-grid reveal">
-    <a href="mailto:berkayyguneri@hotmail.com" class="contact-item">
-      <div class="contact-label">Email</div>
-      <div class="contact-value">berkayyguneri@hotmail.com</div>
-    </a>
-    <div class="contact-item">
-      <div class="contact-label">Education</div>
-      <div class="contact-value">B.A. Digital Game Design<br>Beykoz University, 2025</div>
+<section id="contact">
+  <div class="contact-wrap reveal">
+    <div class="section-label" style="justify-content:center">Contact</div>
+    <h2>Let's make something fun.</h2>
+    <p>Open to Unity developer roles and collaborations on gameplay, multiplayer and mobile projects.</p>
+    <a class="mail" href="mailto:berkayyguneri@hotmail.com">berkayyguneri@hotmail.com</a>
+    <div class="btns">
+      <a href="mailto:berkayyguneri@hotmail.com" class="btn btn-primary">✉ Send an email</a>
+      <a href="Ali_Berkay_Guneri_CV.pdf" target="_blank" rel="noopener" class="btn">↓ CV (PDF)</a>
+      <a href="https://www.linkedin.com/in/berkay-g%C3%BCneri-b1149b224" target="_blank" rel="noopener" class="btn">↗ LinkedIn</a>
+      <a href="https://linktr.ee/berkayguneri" target="_blank" rel="noopener" class="btn">↗ Linktree</a>
     </div>
-    <a href="https://www.linkedin.com/in/berkay-g%C3%BCneri-b1149b224" target="_blank" class="contact-item">
-      <div class="contact-label">LinkedIn</div>
-      <div class="contact-value">berkay-guneri</div>
-    </a>
-    <a href="https://linktr.ee/berkayguneri" target="_blank" class="contact-item">
-      <div class="contact-label">Linktree</div>
-      <div class="contact-value">linktr.ee/berkayguneri</div>
-    </a>
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
-  <div class="footer-name">Berkay Guneri</div>
-  <div class="footer-copy">Unity Game Developer · <a href="Ali_Berkay_Guneri_CV.pdf" style="color:inherit">CV (PDF)</a> · 2026</div>
+  <span>© 2026 Berkay Guneri · Unity Game Developer</span>
+  <a href="#top">Back to top ↑</a>
 </footer>
 
 <script>
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        observer.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.1 });
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
 
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  /* Theme toggle */
+  var toggle = document.getElementById('themeToggle');
+  function syncIcon() { toggle.textContent = root.getAttribute('data-theme') === 'light' ? '☀' : '☾'; }
+  syncIcon();
+  toggle.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    syncIcon();
+  });
+
+  /* Split hero name into letters; the gradient spans the whole word */
+  document.querySelectorAll('[data-split]').forEach(function (el, li) {
+    var text = el.textContent.trim(); el.textContent = '';
+    var n = text.length;
+    Array.prototype.forEach.call(text, function (c, i) {
+      var s = document.createElement('span'); s.className = 'ch'; s.textContent = c;
+      s.style.animationDelay = (0.25 + li * 0.18 + i * 0.045) + 's';
+      s.style.backgroundPosition = (n > 1 ? (i / (n - 1)) * 100 : 0) + '% 0';
+      el.appendChild(s);
+    });
+  });
+
+  /* Typewriter */
+  var roles = ['Gameplay Programmer', 'Online Multiplayer Developer', 'Mobile Game Developer', 'Unity 6 · C# · Netcode'];
+  var typed = document.getElementById('typed');
+  if (!reduce) {
+    var ri = 0, ci = roles[0].length, del = true;
+    setTimeout(function tick() {
+      if (del) {
+        ci--;
+        if (ci <= 0) { del = false; ri = (ri + 1) % roles.length; ci = 0; }
+        typed.textContent = roles[ri].slice(0, ci);
+        return setTimeout(tick, 35);
+      }
+      ci++;
+      typed.textContent = roles[ri].slice(0, ci);
+      if (ci >= roles[ri].length) { del = true; return setTimeout(tick, 1900); }
+      setTimeout(tick, 70);
+    }, 2800);
+  }
+
+  /* Nav state, progress bar, timeline fill, active link */
+  var nav = document.getElementById('nav'), bar = document.getElementById('progress');
+  var tl = document.getElementById('timeline'), fill = document.getElementById('timelineFill');
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  var ticking = false;
+  function onScroll() {
+    ticking = false;
+    var y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    nav.classList.toggle('scrolled', y > 20);
+    bar.style.transform = 'scaleX(' + (h > 0 ? y / h : 0) + ')';
+    var r = tl.getBoundingClientRect();
+    var p = Math.min(Math.max((innerHeight * 0.7 - r.top) / r.height, 0), 1);
+    fill.style.height = (p * Math.max(r.height - 12, 0)) + 'px';
+    var current = -1;
+    sections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < innerHeight * 0.4) current = i; });
+    links.forEach(function (a, i) { a.classList.toggle('active', i === current); });
+  }
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
+  /* Reveal + count-up */
+  function countUp(el) {
+    var target = +el.dataset.count, suffix = el.dataset.suffix || '', start = null;
+    if (reduce) { el.textContent = target + suffix; return; }
+    function step(t) {
+      if (!start) start = t;
+      var k = Math.min((t - start) / 1400, 1), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(target * e) + suffix;
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('visible');
+        var n = e.target.querySelector('[data-count]'); if (n) countUp(n);
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('visible'); });
+  }
+
+  /* Featured video: play only while visible */
+  var vid = document.getElementById('wpiVideo');
+  if (vid && !reduce && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        else vid.pause();
+      });
+    }, { threshold: 0.25 }).observe(vid);
+  }
+
+  /* Filters */
+  var cards = document.querySelectorAll('.card');
+  var filters = document.querySelectorAll('.filter');
+  filters.forEach(function (b) {
+    var f = b.dataset.filter;
+    b.querySelector('.count').textContent = f === 'all' ? cards.length : document.querySelectorAll('.card[data-cat="' + f + '"]').length;
+    b.addEventListener('click', function () {
+      filters.forEach(function (x) { x.classList.toggle('active', x === b); x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+      cards.forEach(function (c) {
+        var show = f === 'all' || c.dataset.cat === f;
+        c.classList.toggle('hide', !show);
+        if (show) { c.classList.add('visible'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); }
+      });
+    });
+  });
+
+  /* Card tilt + spotlight (mouse only) */
+  if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    cards.forEach(function (c) {
+      c.addEventListener('mousemove', function (e) {
+        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        c.style.transform = 'rotateX(' + ((0.5 - y) * 6) + 'deg) rotateY(' + ((x - 0.5) * 8) + 'deg) translateY(-4px)';
+        c.style.setProperty('--mx', (x * 100) + '%'); c.style.setProperty('--my', (y * 100) + '%');
+      });
+      c.addEventListener('mouseleave', function () { c.style.transform = ''; });
+    });
+  }
+
+  /* Lightbox for screenshot galleries */
+  var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg'), lbCount = document.getElementById('lbCount');
+  var lbList = [], lbIdx = 0, lbReturn = null;
+  function lbShow(i) {
+    lbIdx = (i + lbList.length) % lbList.length;
+    var b = lbList[lbIdx];
+    lbImg.src = b.dataset.full; lbImg.alt = b.getAttribute('aria-label') || '';
+    lbImg.style.animation = 'none'; void lbImg.offsetWidth; lbImg.style.animation = '';
+    lbCount.textContent = (lbIdx + 1) + ' / ' + lbList.length;
+  }
+  function lbOpen(btn) {
+    lbList = Array.prototype.slice.call(btn.parentElement.querySelectorAll('.shot'));
+    lbReturn = btn; lb.classList.add('open'); document.body.style.overflow = 'hidden';
+    lbShow(lbList.indexOf(btn)); lb.querySelector('.lb-close').focus();
+  }
+  function lbClose() { lb.classList.remove('open'); document.body.style.overflow = ''; if (lbReturn) lbReturn.focus(); }
+  document.querySelectorAll('.shot').forEach(function (b) { b.addEventListener('click', function () { lbOpen(b); }); });
+  lb.addEventListener('click', function (e) {
+    var a = e.target.getAttribute('data-lb');
+    if (a === 'close' || e.target === lb) lbClose();
+    else if (a === 'prev') lbShow(lbIdx - 1);
+    else if (a === 'next') lbShow(lbIdx + 1);
+  });
+  addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') lbClose();
+    else if (e.key === 'ArrowLeft') lbShow(lbIdx - 1);
+    else if (e.key === 'ArrowRight') lbShow(lbIdx + 1);
+  });
+
+  /* Parallax: hero content and giant background words */
+  var par = Array.prototype.slice.call(document.querySelectorAll('[data-speed]'));
+  if (!reduce && par.length) {
+    var pTick = false;
+    function parallax() {
+      pTick = false;
+      par.forEach(function (el) {
+        var host = el.classList.contains('hero-content') ? el.parentElement : el.parentElement;
+        var r = host.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > innerHeight + 200) return;
+        var sp = parseFloat(el.dataset.speed);
+        var off = el.classList.contains('hero-content') ? -r.top * sp : (r.top - innerHeight / 2) * sp;
+        el.style.transform = 'translate3d(0,' + off.toFixed(1) + 'px,0)';
+        if (el.classList.contains('hero-content')) el.style.opacity = Math.max(0, 1 + r.top / (innerHeight * 0.9)).toFixed(3);
+      });
+    }
+    addEventListener('scroll', function () { if (!pTick) { pTick = true; requestAnimationFrame(parallax); } }, { passive: true });
+    parallax();
+  }
+
+  /* Custom cursor: soft glow + ring that reacts to links and screenshots */
+  var glow = document.getElementById('cursorGlow'), ring = document.getElementById('cursorRing');
+  if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var mx = -999, my = -999, rx = -999, ry = -999, gx = -999, gy = -999, started = false;
+    addEventListener('pointermove', function (e) {
+      mx = e.clientX; my = e.clientY;
+      if (!started) { started = true; rx = gx = mx; ry = gy = my; document.body.classList.add('has-cursor'); loop(); }
+    }, { passive: true });
+    document.addEventListener('pointerleave', function () { document.body.classList.remove('has-cursor'); started = false; });
+    addEventListener('pointerdown', function () { ring.classList.add('down'); });
+    addEventListener('pointerup', function () { ring.classList.remove('down'); });
+    document.addEventListener('pointerover', function (e) {
+      var t = e.target.closest && e.target.closest('a, button, .card, .phone-item');
+      ring.classList.toggle('big', !!t);
+      ring.classList.toggle('zoom', !!(e.target.closest && e.target.closest('.shot')));
+    });
+    function loop() {
+      if (!started) return;
+      rx += (mx - rx) * 0.22; ry += (my - ry) * 0.22;
+      gx += (mx - gx) * 0.08; gy += (my - gy) * 0.08;
+      ring.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0)';
+      glow.style.transform = 'translate3d(' + gx + 'px,' + gy + 'px,0)';
+      requestAnimationFrame(loop);
+    }
+  }
+
+  /* Hero particle network */
+  var cv = document.getElementById('particles');
+  if (cv && cv.getContext && !reduce) {
+    var ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, pts = [];
+    var mouse = { x: -9999, y: -9999 }, running = true, colA = '', colB = '';
+    function readColors() { var cs = getComputedStyle(root); colA = cs.getPropertyValue('--accent').trim(); colB = cs.getPropertyValue('--accent2').trim(); }
+    function resize() {
+      W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.min(90, W * H / 16000)); pts = [];
+      for (var i = 0; i < n; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .4, vy: (Math.random() - .5) * .4, r: Math.random() * 1.6 + .6 });
+    }
+    function frame() {
+      if (!running) return;
+      ctx.clearRect(0, 0, W, H);
+      ctx.lineWidth = 1;
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i];
+        var dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+        if (d2 < 16000 && d2 > 1) { var f = (16000 - d2) / 16000; var d = Math.sqrt(d2); p.vx += dx / d * f * .25; p.vy += dy / d * f * .25; }
+        p.vx *= .97; p.vy *= .97;
+        var sp = Math.abs(p.vx) + Math.abs(p.vy);
+        if (sp < .25) { p.vx += (Math.random() - .5) * .06; p.vy += (Math.random() - .5) * .06; }
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0) { p.x = 0; p.vx *= -1; } else if (p.x > W) { p.x = W; p.vx *= -1; }
+        if (p.y < 0) { p.y = 0; p.vy *= -1; } else if (p.y > H) { p.y = H; p.vy *= -1; }
+        for (var j = i + 1; j < pts.length; j++) {
+          var q = pts[j], ex = p.x - q.x, ey = p.y - q.y, e2 = ex * ex + ey * ey;
+          if (e2 < 13000) { ctx.globalAlpha = (1 - e2 / 13000) * .32; ctx.strokeStyle = colA; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+        }
+        if (d2 < 22000) { ctx.globalAlpha = (1 - d2 / 22000) * .5; ctx.strokeStyle = colB; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
+        ctx.globalAlpha = .85; ctx.fillStyle = i % 3 ? colA : colB; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(frame);
+    }
+    readColors(); resize(); frame();
+    toggle.addEventListener('click', readColors);
+    addEventListener('resize', resize);
+    var hero = document.getElementById('top');
+    hero.addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+    hero.addEventListener('pointerleave', function () { mouse.x = mouse.y = -9999; });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) {
+        var v = en[0].isIntersecting;
+        if (v && !running) { running = true; frame(); } else if (!v) running = false;
+      }).observe(cv);
+    }
+  }
+})();
 </script>
 </body>
 </html>
